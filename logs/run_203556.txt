@@ -1,0 +1,161 @@
+=== Agent Byte | model=openai/gpt-oss-120b | N=6 ===
+Notebook at startup:
+[#1] (suspect_status, conf 0.9) Chef Tensor was in Kitchen from 12:00 until 13:35. (source: Steam-room camera)
+[#2] (suspect_status, conf 0.9) Janitor Epoch was in Hall C from 12:50 until 13:30. (source: Floor-robot camera)
+[#3] (suspect_status, conf 0.9) Prof. Pixel was in Lecture Hall B from 12:30 until 13:45. (source: Class camera + QR attendance)
+[#5] (suspect_status, conf 0.9) Gardener Gradient was in Garden from 12:00 until 13:28. (source: Sprinkler controller log)
+[#6] (clue, conf 1.0) C1: Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window. (source: Cafeteria CCTV)
+[#7] (suspect_status, conf 1.0) Librarian Loss was in Library from 12:45 until 13:10. (source: Library card-gate exit scan)
+[#8] (clue, conf 1.0) C4: A trail of samosa crumbs leads from the counter to the Library Return Desk book-drop slot. (source: Photo evidence)
+[#9] (hypothesis, conf 0.3) Unverified: Gardener Gradient was seen near the cafeteria at 13:15. (source: Anonymous phone call)
+[#10] (hypothesis, conf 0.8) Unverified: Librarian Loss could have taken the samosa tray (source: Alibi, travel time, crumb trail)
+
+Type your question (or 'quit').
+
+You: what does the secret note say?
+   [TOOL CALL] search_clue({'keyword': 'note'}) -> {'found': True, 'clues': [{'id': 'C3', 'text': 'A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH', 'source': 'Evidence bag #3', 'reliability': 'high'}]}
+   [TOOL CALL] decode_message({'shift': 3, 'text': 'FUXPEV OHDG WR D TXLHW SODFH'}) -> {'decoded': 'CRUMBS LEAD TO A QUIET PLACE'}
+   [TOOL CALL] save_note({'confidence': 1, 'kind': 'clue', 'source': 'Evidence bag #3', 'text': 'Secret note decoded: "CRUMBS LEAD TO A QUIET PLACE"'}) -> {'saved': True, 'note': {'id': 11, 'kind': 'clue', 'text': 'Secret note decoded: "CRUMBS LEAD TO A QUIET PLACE"', 'source': 'Evidence bag #3', 'confidence': 1.0, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-12-16T20:36:45'}}
+Agent Byte: The secret note reads:
+
+**“CRUMBS LEAD TO A QUIET PLACE.”**
+
+You: What is a Caesar cipher?
+Agent Byte: A **Caesar cipher** is one of the simplest and oldest known encryption techniques. It works by shifting each letter in the plaintext a fixed number of places down (or up) the alphabet.
+
+**How it works**
+
+1. **Choose a shift value** – for example, a shift of 3.  
+2. **Replace each letter** with the letter that is 3 positions later in the alphabet:  
+   * A → D, B → E, C → F, …, X → A, Y → B, Z → C.  
+3. The resulting string of shifted letters is the **ciphertext**.  
+
+To decrypt, you simply shift the letters back by the same amount.
+
+Because the alphabet wraps around, the cipher is a **modular arithmetic** operation:  
+
+\[
+\text{cipher\_letter} = (\text{plain\_letter} + \text{shift}) \bmod 26
+\]
+
+and the reverse for decryption.
+
+**Historical note**
+
+Julius Caesar is reputed to have used this method with a shift of 3 to protect his military communications, which is why the technique bears his name. While it’s trivially easy to break today (especially with frequency analysis or by trying all 25 possible shifts), it’s a classic example of a **substitution cipher** and is often used in puzzles and teaching cryptography basics.
+
+You: Check Prof. Pixel's alibi.
+   [TOOL CALL] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+Agent Byte: **Prof. Pixel’s alibi**
+
+- **Location:** Lecture Hall B  
+- **Confirmed presence:** 12:30 – 13:45  
+- **Source of confirmation:** Class camera + QR attendance  
+
+During the entire theft window (13:00 – 13:30), Prof. Pixel was verified to be in Lecture Hall B.
+
+You: So, is he still a suspect?
+   [TOOL CALL] travel_time({'place': 'Lecture Hall B'}) -> {'place': 'Lecture Hall B', 'minutes_to_scene': 10, 'scene': 'Cafeteria'}
+   [TOOL CALL] save_note({'confidence': 0.95, 'kind': 'suspect_status', 'source': 'Alibi check and travel time calculation', 'text': 'Prof. Pixel excluded as suspect: confirmed in Lecture Hall B until 13:45, travel to Cafeteria takes 10\u202fmin, earliest arrival 13:55, after theft window (13:00‑13:30).'}) -> {'saved': True, 'note': {'id': 12, 'kind': 'suspect_status', 'text': 'Prof. Pixel excluded as suspect: confirmed in Lecture Hall B until 13:45, travel to Cafeteria takes 10\u202fmin, earliest arrival 13:55, after theft window (13:00‑13:30).', 'source': 'Alibi check and travel time calculation', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-12-16T20:43:40'}}
+Agent Byte: No. Prof. Pixel is no longer a viable suspect.
+
+- He was confirmed in Lecture Hall B from **12:30 until 13:45** (class‑camera and QR attendance).  
+- The travel time from Lecture Hall B to the cafeteria is **10 minutes**.  
+- Adding the travel time to his confirmed‑until time (13:45 + 10 min) gives an **earliest possible arrival of 13:55**, which is **after the theft window (13:00 – 13:30)**.
+
+Because he could not have reached the cafeteria during the time the tray was stolen, he is excluded from the suspect list.
+
+You: Based on your saved notes, who took the samosa tray? Give the final verdict with evidence.
+   [TOOL CALL] travel_time({'place': 'Kitchen'}) -> {'place': 'Kitchen', 'minutes_to_scene': 2, 'scene': 'Cafeteria'}
+   [TOOL CALL] add_minutes({'minutes': 2, 'time': '13:35'}) -> {'result': '13:37'}
+   [TOOL CALL] travel_time({'place': 'Hall C'}) -> {'place': 'Hall C', 'minutes_to_scene': 4, 'scene': 'Cafeteria'}
+   [TOOL CALL] travel_time({'place': 'Garden'}) -> {'place': 'Garden', 'minutes_to_scene': 5, 'scene': 'Cafeteria'}
+   [TOOL CALL] travel_time({'place': 'Library'}) -> {'place': 'Library', 'minutes_to_scene': 8, 'scene': 'Cafeteria'}
+Agent Byte: **Final Verdict – Who took the samosa tray?**
+
+| Suspect | Last confirmed place & time | Travel (min) | Earliest arrival | Could do it? (yes/no) | Evidence (clue IDs) |
+|---------|-----------------------------|--------------|------------------|-----------------------|----------------------|
+| **Chef Tensor** | Kitchen – 12:00 → 13:35 | 2 min | 13:37 | **No** | #1 (alibi), #6 (theft window) |
+| **Janitor Epoch** | Hall C – 12:50 → 13:30 | 4 min | 13:34 | **No** | #2 (alibi), #6 |
+| **Gardener Gradient** | Garden – 12:00 → 13:28 | 5 min | 13:33 | **No** | #5 (alibi), #6 |
+| **Librarian Loss** | Library – 12:45 → 13:10 | 8 min | **13:18** | **Yes** | #7 (alibi), #8 (crumb trail), #11 (decoded note), #10 (hypothesis) |
+| **Prof. Pixel** | Lecture Hall B – 12:30 → 13:45 | 10 min* | 13:55 | **No** | #3 (alibi), #12 (exclusion) |
+
+\*Travel time from Lecture Hall B to the cafeteria is 10 min (used in note #12).
+
+### Verdict
+**Librarian Loss** is the only person who could physically reach the cafeteria during the theft window (13:00 – 13:30). The physical evidence points directly to the library:
+
+* **C4 (clue #8)** – a trail of samosa crumbs from the cafeteria counter to the Library Return Desk book‑drop slot.  
+* **Secret note (clue #11)** – decoded to “CRUMBS LEAD TO A QUIET PLACE,” i.e., the library.  
+
+Together with the alibi that places Librarian Loss in the library until 13:10 and a travel time of 8 minutes (earliest arrival 13:18), the evidence strongly implicates **Librarian Loss** as the thief.
+
+**Confidence:** **High (≈0.85)** – all high‑reliability clues (camera logs, physical crumb trail, decoded note) converge on the librarian, and no other suspect can reach the scene in time.
+
+### Trail of Evidence (in order)
+
+1. **#6** – CCTV shows the tray missing between 13:00 and 13:30.  
+2. **#7** – Librarian Loss confirmed in the Library until 13:10.  
+3. **travel_time** (Library → Cafeteria) = **8 min** → earliest arrival **13:18** (within window).  
+4. **#8** – Crumb trail from cafeteria counter to Library Return Desk.  
+5. **#11** – Decoded note: “CRUMBS LEAD TO A QUIET PLACE” (library).  
+6. **#10** – Hypothesis (low‑reliability tip) that the librarian could have taken the tray (supports but not needed).  
+
+### Remaining Doubts / What Could Change the Verdict
+* **New alibi evidence** placing the librarian elsewhere after 13:10 (e.g., a timestamped badge swipe).  
+* **Alternative travel routes** that significantly shorten the library‑to‑cafeteria time for another suspect.  
+* **Discovery of a camera or sensor log** showing another person entering the cafeteria during the window.  
+
+Absent such new information, the evidence points conclusively to **Librarian Loss** as the perpetrator.
+
+You: what does the secret note say?
+Agent Byte: The secret note reads:
+
+**“CRUMBS LEAD TO A QUIET PLACE.”**
+
+You: Based on your saved notes, who took the samosa tray? Give the final verdict with evidence.
+   [TOOL CALL] check_alibi({'suspect': 'Chef Tensor'}) -> {'suspect': 'Chef Tensor', 'place': 'Kitchen', 'confirmed_from': '12:00', 'confirmed_until': '13:35', 'source': 'Steam-room camera'}
+   [TOOL CALL] travel_time({'place': 'Kitchen'}) -> {'place': 'Kitchen', 'minutes_to_scene': 2, 'scene': 'Cafeteria'}
+   [TOOL CALL] check_alibi({'suspect': 'Janitor Epoch'}) -> {'suspect': 'Janitor Epoch', 'place': 'Hall C', 'confirmed_from': '12:50', 'confirmed_until': '13:30', 'source': 'Floor-robot camera'}
+   [TOOL CALL] check_alibi({'suspect': 'Gardener Gradient'}) -> {'suspect': 'Gardener Gradient', 'place': 'Garden', 'confirmed_from': '12:00', 'confirmed_until': '13:28', 'source': 'Sprinkler controller log'}
+   [TOOL CALL] check_alibi({'suspect': 'Librarian Loss'}) -> {'suspect': 'Librarian Loss', 'place': 'Library', 'confirmed_from': '12:45', 'confirmed_until': '13:10', 'source': 'Library card-gate exit scan'}
+Agent Byte: **Final Verdict – Who stole the samosa tray?**
+
+| Suspect | Last confirmed place & time | Travel (min) | Earliest arrival | Could do it? (yes/no) | Evidence (clue IDs) |
+|---------|-----------------------------|--------------|------------------|-----------------------|----------------------|
+| **Chef Tensor** | Kitchen – 12:00 → 13:35 | 2 min | 13:37 | **No** | #1 (alibi), #6 (theft window) |
+| **Janitor Epoch** | Hall C – 12:50 → 13:30 | 4 min | 13:34 | **No** | #2 (alibi), #6 |
+| **Gardener Gradient** | Garden – 12:00 → 13:28 | 5 min | 13:33 | **No** | #5 (alibi), #6 |
+| **Librarian Loss** | Library – 12:45 → 13:10 | 8 min | **13:18** | **Yes** | #7 (alibi), #8 (crumb trail), #11 (decoded note), #10 (hypothesis) |
+| **Prof. Pixel** | Lecture Hall B – 12:30 → 13:45 | 10 min* | 13:55 | **No** | #3 (alibi), #12 (exclusion) |
+
+\*Travel time from Lecture Hall B to the cafeteria is 10 minutes (used in note #12).
+
+### Why Librarian Loss is the culprit
+1. **The theft window** – CCTV shows the tray missing between **13:00 – 13:30** (clue #6).  
+2. **Alibi** – Librarian Loss was confirmed in the **Library** from **12:45 → 13:10** (clue #7).  
+3. **Travel time** – Walking from the Library to the cafeteria takes **8 minutes** (travel_time tool). Adding this to the confirmed‑until time gives an **earliest possible arrival at 13:18**, comfortably inside the theft window.  
+4. **Physical evidence** –  
+   * **C4 (clue #8)**: a trail of samosa crumbs leads from the cafeteria counter to the **Library Return Desk**.  
+   * **Secret note (clue #11)** decoded as **“CRUMBS LEAD TO A QUIET PLACE.”** – points directly to the library.  
+5. **No competing suspect** can reach the cafeteria in time; each other suspect’s earliest arrival is after 13:30 (or they are still in the kitchen when the theft ends).
+
+### Confidence level
+**High (≈ 0.85)** – Multiple high‑reliability clues (CCTV, alibi logs, crumb‑trail photo, decoded note) all converge on the librarian, and no other suspect can physically be at the scene during the theft window.
+
+### Evidence Trail (chronological)
+1. **#6** – Cafeteria CCTV freeze shows tray missing 13:00‑13:30.  
+2. **#7** – Librarian Loss confirmed in Library until 13:10.  
+3. **travel_time (Library → Cafeteria)** = 8 min → earliest arrival 13:18.  
+4. **#8** – Crumb trail from counter to Library Return Desk.  
+5. **#11** – Decoded note: “CRUMBS LEAD TO A QUIET PLACE.”  
+6. **#10** – Low‑confidence hypothesis supporting the librarian (kept for completeness).
+
+### Remaining doubts / What could overturn the verdict
+* A new, reliable alibi (e.g., badge‑scan, camera) showing the librarian elsewhere after 13:10.  
+* Discovery of a camera or sensor log placing another suspect in the cafeteria during the window.  
+* Evidence that the crumb trail was planted or mis‑attributed.
+
+**Unless such contradictory evidence emerges, the case points conclusively to Librarian Loss as the thief.**
+

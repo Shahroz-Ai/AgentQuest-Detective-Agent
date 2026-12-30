@@ -1,0 +1,13 @@
+=== Agent Byte | model=openai/gpt-oss-120b | mode=memory | N=6 ===
+Type your question (or 'quit').
+
+You: What does the secret note say?
+   [TOOL CALL] search_clue({'keyword': 'note'}) -> {'found': True, 'clues': [{'id': 'C3', 'text': 'A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH', 'source': 'Evidence bag #3', 'reliability': 'high'}]}
+   [TOOL CALL] decode_message({'shift': 3, 'text': 'FUXPEV OHDG WR D TXLHW SODFH'}) -> {'decoded': 'CRUMBS LEAD TO A QUIET PLACE'}
+Agent Byte: The secret note reads:
+
+**“CRUMBS LEAD TO A QUIET PLACE.”**
+
+You: What is a Caesar cipher?
+Agent Byte: A Caesar cipher is a simple substitution cipher where each letter in the plaintext is shifted a fixed number of places down (or up) the alphabet. For example, with a shift of 3, A becomes D, B becomes E, … and X becomes A. The same shift is applied uniformly to encrypt the whole message, and decrypting simply reverses the shift. It’s named after Julius Caesar, who reportedly used it for private correspondence.
+

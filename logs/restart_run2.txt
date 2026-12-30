@@ -1,0 +1,27 @@
+=== Agent Byte | model=openai/gpt-oss-120b | N=6 ===
+Notebook at startup:
+[#1] (suspect_status, conf 0.9) Chef Tensor was in Kitchen from 12:00 until 13:35. (source: Steam-room camera)
+[#2] (suspect_status, conf 0.9) Janitor Epoch was in Hall C from 12:50 until 13:30. (source: Floor-robot camera)
+[#3] (suspect_status, conf 0.9) Prof. Pixel was in Lecture Hall B from 12:30 until 13:45. (source: Class camera + QR attendance)
+[#4] (hypothesis, conf 0.4) Unverified: The muddy footprints (garden‑style loam soil) found beside the counter suggest the perpetrator may have come from or passed through a garden area with loam soil before reaching the counter. (source: Forensic swab (clue C2))
+
+Type your question (or 'quit').
+
+You: Where did we leave off?
+   [TOOL CALL] recall_notes({'include_retracted': False}) -> {'count': 4, 'notes': [{'id': 1, 'kind': 'suspect_status', 'text': 'Chef Tensor was in Kitchen from 12:00 until 13:35.', 'source': 'Steam-room camera', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:16'}, {'id': 2, 'kind': 'suspect_status', 'text': 'Janitor Epoch was in Hall C from 12:50 until 13:30.', 'source': 'Floor-robot camera', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:17'}, {'id': 3, 'kind': 'suspect_status', 'text': 'Prof. Pixel was in Lecture Hall B from 12:30 until 13:45.', 'source': 'Class camera + QR attendance', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:30'}, {'id': 4, 'kind': 'hypothesis', 'text': 'Unverified: The muddy footprints (garden‑style loam soil) found beside the counter suggest the perpetrator may have come from or passed through a garden area with loam soil before reaching the counter.', 'source': 'Forensic swab (clue C2)', 'confidence': 0.4, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:04:06'}]}
+Agent Byte: We’ve got the core facts recorded so far:
+
+| Note ID | Kind | Text |
+|--------|------|------|
+| 1 | suspect_status (0.9) | **Chef Tensor** was in the Kitchen from **12:00 – 13:35** (Steam‑room camera). |
+| 2 | suspect_status (0.9) | **Janitor Epoch** was in **Hall C** from **12:50 – 13:30** (Floor‑robot camera). |
+| 3 | suspect_status (0.9) | **Prof. Pixel** was in **Lecture Hall B** from **12:30 – 13:45** (Class camera + QR attendance). |
+| 4 | hypothesis (0.4) | **Unverified:** Muddy footprints (garden‑style loam soil) found beside the counter suggest the perpetrator may have come from or passed through a garden area before reaching the counter (Forensic swab – clue C2). |
+
+**What we haven’t done yet**
+
+* We have not yet evaluated any suspect’s ability to reach the crime scene during the theft window (i.e., we haven’t called `travel_time` + `add_minutes` and compared the result to the theft‑time window).  
+* No suspect has been marked “could do it” or “cannot do it,” and no final accusation has been made.  
+
+So the case is currently at the stage of **gathering and recording basic alibis and an initial forensic hypothesis**, awaiting the next steps of travel‑time analysis and suspect evaluation.
+

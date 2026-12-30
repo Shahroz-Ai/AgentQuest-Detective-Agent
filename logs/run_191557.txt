@@ -1,0 +1,6 @@
+=== Agent Byte | model=openai/gpt-oss-120b | N=6 ===
+Notebook at startup:
+The notebook is empty. This is a fresh investigation.
+
+Type your question (or 'quit').
+

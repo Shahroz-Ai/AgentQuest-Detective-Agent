@@ -1,0 +1,21 @@
+=== Agent Byte | model=openai/gpt-oss-120b | N=6 ===
+Notebook at startup:
+[#1] (suspect_status, conf 0.9) Chef Tensor was in Kitchen from 12:00 until 13:35. (source: Steam-room camera)
+[#2] (suspect_status, conf 0.9) Janitor Epoch was in Hall C from 12:50 until 13:30. (source: Floor-robot camera)
+[#3] (suspect_status, conf 0.9) Prof. Pixel was in Lecture Hall B from 12:30 until 13:45. (source: Class camera + QR attendance)
+[#5] (suspect_status, conf 0.9) Gardener Gradient was in Garden from 12:00 until 13:28. (source: Sprinkler controller log)
+[#6] (clue, conf 1.0) C1: Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window. (source: Cafeteria CCTV)
+[#7] (suspect_status, conf 1.0) Librarian Loss was in Library from 12:45 until 13:10. (source: Library card-gate exit scan)
+[#8] (clue, conf 1.0) C4: A trail of samosa crumbs leads from the counter to the Library Return Desk book-drop slot. (source: Photo evidence)
+[#9] (hypothesis, conf 0.3) Unverified: Gardener Gradient was seen near the cafeteria at 13:15. (source: Anonymous phone call)
+[#10] (hypothesis, conf 0.8) Unverified: Librarian Loss could have taken the samosa tray (source: Alibi, travel time, crumb trail)
+[#11] (clue, conf 1.0) Secret note decoded: "CRUMBS LEAD TO A QUIET PLACE" (source: Evidence bag #3)
+[#12] (suspect_status, conf 0.95) Prof. Pixel excluded as suspect: confirmed in Lecture Hall B until 13:45, travel to Cafeteria takes 10 min, earliest arrival 13:55, after theft window (13:00‑13:30). (source: Alibi check and travel time calculation)
+[#13] (hypothesis, conf 0.3) Unverified: Gardener Gradient was seen near the cafeteria at 13:15. (source: Anonymous phone call (id T1))
+
+Type your question (or 'quit').
+
+You: what does the secret note say?
+Agent Byte: The secret note reads: **“CRUMBS LEAD TO A QUIET PLACE.”**
+
+You: who take the somosa tray?

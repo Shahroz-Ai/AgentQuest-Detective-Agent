@@ -1,0 +1,24 @@
+=== Agent Byte | model=openai/gpt-oss-120b | N=6 ===
+Notebook at startup:
+The notebook is empty. This is a fresh investigation.
+
+Type your question (or 'quit').
+
+You: Check the alibis of Chef Tensor, Janitor Epoch and Prof. Pixel, and save what you find in the notebook.
+   [TOOL CALL] check_alibi({'suspect': 'Chef Tensor'}) -> {'suspect': 'Chef Tensor', 'place': 'Kitchen', 'confirmed_from': '12:00', 'confirmed_until': '13:35', 'source': 'Steam-room camera'}
+   [TOOL CALL] check_alibi({'suspect': 'Janitor Epoch'}) -> {'suspect': 'Janitor Epoch', 'place': 'Hall C', 'confirmed_from': '12:50', 'confirmed_until': '13:30', 'source': 'Floor-robot camera'}
+   [TOOL CALL] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+   [TOOL CALL] save_note({'confidence': 0.9, 'kind': 'suspect_status', 'source': 'Steam-room camera', 'text': 'Chef Tensor was in Kitchen from 12:00 until 13:35.'}) -> {'saved': True, 'note': {'id': 1, 'kind': 'suspect_status', 'text': 'Chef Tensor was in Kitchen from 12:00 until 13:35.', 'source': 'Steam-room camera', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:16'}}
+   [TOOL CALL] save_note({'confidence': 0.9, 'kind': 'suspect_status', 'source': 'Floor-robot camera', 'text': 'Janitor Epoch was in Hall C from 12:50 until 13:30.'}) -> {'saved': True, 'note': {'id': 2, 'kind': 'suspect_status', 'text': 'Janitor Epoch was in Hall C from 12:50 until 13:30.', 'source': 'Floor-robot camera', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:17'}}
+   [TOOL CALL] save_note({'confidence': 0.9, 'kind': 'suspect_status', 'source': 'Class camera + QR attendance', 'text': 'Prof. Pixel was in Lecture Hall B from 12:30 until 13:45.'}) -> {'saved': True, 'note': {'id': 3, 'kind': 'suspect_status', 'text': 'Prof. Pixel was in Lecture Hall B from 12:30 until 13:45.', 'source': 'Class camera + QR attendance', 'confidence': 0.9, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:01:30'}}
+Agent Byte: Alibi checks completed and recorded in the notebook:
+
+- Chef Tensor: Kitchen from 12:00 to 13:35 (Steam‑room camera) – note saved.
+- Janitor Epoch: Hall C from 12:50 to 13:30 (Floor‑robot camera) – note saved.
+- Prof. Pixel: Lecture Hall B from 12:30 to 13:45 (Class camera + QR attendance) – note saved.
+
+You: Also look at the muddy footprints clue and note what it suggests.
+   [TOOL CALL] search_clue({'keyword': 'footprints'}) -> {'found': True, 'clues': [{'id': 'C2', 'text': 'Muddy footprints (garden-style loam soil) were found beside the counter.', 'source': 'Forensic swab', 'reliability': 'medium'}]}
+   [TOOL CALL] save_note({'confidence': 0.4, 'kind': 'hypothesis', 'source': 'Forensic swab (clue C2)', 'text': 'Unverified: The muddy footprints (garden‑style loam soil) found beside the counter suggest the perpetrator may have come from or passed through a garden area with loam soil before reaching the counter.'}) -> {'saved': True, 'note': {'id': 4, 'kind': 'hypothesis', 'text': 'Unverified: The muddy footprints (garden‑style loam soil) found beside the counter suggest the perpetrator may have come from or passed through a garden area with loam soil before reaching the counter.', 'source': 'Forensic swab (clue C2)', 'confidence': 0.4, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-30T20:04:06'}}
+Agent Byte: The muddy‑footprint clue (C2) suggests that the person who left the footprints likely came from, or at least passed through, a garden‑type area with loam soil before reaching the counter. I have recorded this as an **unverified hypothesis** in the notebook (confidence 0.4).
+

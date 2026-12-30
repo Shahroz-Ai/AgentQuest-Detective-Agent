@@ -1,0 +1,30 @@
+=== Agent Byte | model=openai/gpt-oss-120b | mode=goldfish | N=6 ===
+Type your question (or 'quit').
+
+You: Check Prof. Pixel's alibi.
+   [TOOL CALL] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+Agent Byte: **Prof. Pixel**  
+- **Location:** Lecture Hall B  
+- **Confirmed from:** 12:30 PM  
+- **Confirmed until:** 13:45 PM  
+- **Source:** Class camera + QR attendance  
+
+He was therefore not at the crime scene during that interval.
+
+You: So, is he still a suspect?
+Agent Byte: I’m not sure which person you’re referring to. Could you tell me the suspect’s name you’d like me to check?
+
+You: Who have we ruled out so far?
+   [TOOL CALL] search_clue({'keyword': 'suspect'}) -> {'found': False, 'message': "No clues found for 'suspect'. Try another keyword."}
+   [TOOL CALL] search_clue({'keyword': 'alibi'}) -> {'found': False, 'message': "No clues found for 'alibi'. Try another keyword."}
+   [TOOL CALL] search_clue({'keyword': 'Prof'}) -> {'found': True, 'clues': [{'id': 'C7', 'text': "Lecture Hall B's QR attendance and class camera place Prof. Pixel in the room from 12:30 to 13:45.", 'source': 'Class camera + QR log', 'reliability': 'high'}]}
+   [TOOL CALL] search_clue({'keyword': 'theft'}) -> {'found': True, 'clues': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+   [TOOL CALL] travel_time({'place': 'Lecture Hall B'}) -> {'place': 'Lecture Hall B', 'minutes_to_scene': 10, 'scene': 'Cafeteria'}
+   [TOOL CALL] search_clue({'keyword': 'Prof.'}) -> {'found': True, 'clues': [{'id': 'C7', 'text': "Lecture Hall B's QR attendance and class camera place Prof. Pixel in the room from 12:30 to 13:45.", 'source': 'Class camera + QR log', 'reliability': 'high'}]}
+Agent Byte: So far we’ve ruled **Prof. Pixel** out.  
+- The class camera and QR log place him in Lecture Hall B continuously from 12:30 to 13:45.  
+- The cafeteria theft window is 13:00 – 13:30, and even the quickest walk from Lecture Hall B to the cafeteria takes 10 minutes.  
+- Therefore Prof. Pixel could not have been at the scene during the theft.  
+
+No other suspects have been confirmed or excluded yet.
+
